@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futebol Mobile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container-fluid {
+            padding: 15px;
+        }
+        .nav-pills .nav-link {
+            border-radius: 0;
+            color: #495057;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-pills .nav-link.active,
+        .nav-pills .nav-link:hover {
+            background-color: #0d6efd;
+            color: #fff;
+        }
+        .tab-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #0d6efd;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: center;
+        }
+        p, ul {
+            color: #333;
+            line-height: 1.6;
+        }
+        .spinner-container {
+            display: none;
+            text-align: center;
+            padding: 50px 0;
+        }
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+        .toast-body {
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        <h1 class="text-center my-4 text-primary">Paixão pelo Futebol</h1>
+        
+        <ul class="nav nav-pills nav-fill mb-3" id="pills-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link active" id="pills-times-tab" data-bs-toggle="pill" data-bs-target="#pills-times" type="button" role="tab" aria-controls="pills-times" aria-selected="true" data-bs-toggle="tooltip" data-bs-placement="top" title="Veja os maiores times da história.">Times</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="pills-jogadores-tab" data-bs-toggle="pill" data-bs-target="#pills-jogadores" type="button" role="tab" aria-controls="pills-jogadores" aria-selected="false" data-bs-toggle="tooltip" data-bs-placement="top" title="Conheça os craques que marcaram época.">Jogadores</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="pills-copas-tab" data-bs-toggle="pill" data-bs-target="#pills-copas" type="button" role="tab" aria-controls="pills-copas" aria-selected="false" data-bs-toggle="tooltip" data-bs-placement="top" title="Relembre as maiores Copas do Mundo.">Copas</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="pills-estadios-tab" data-bs-toggle="pill" data-bs-target="#pills-estadios" type="button" role="tab" aria-controls="pills-estadios" aria-selected="false" data-bs-toggle="tooltip" data-bs-placement="top" title="Visite virtualmente os templos do futebol.">Estádios</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="pills-hinos-tab" data-bs-toggle="pill" data-bs-target="#pills-hinos" type="button" role="tab" aria-controls="pills-hinos" aria-selected="false" data-bs-toggle="tooltip" data-bs-placement="top" title="Ouça os hinos que arrepiam.">Hinos</a>
+            </li>
+        </ul>
+
+        <div id="loadingSpinner" class="spinner-container">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Carregando...</span>
+            </div>
+        </div>
+
+        <div class="tab-content" id="pills-tabContent">
+            
+            <div class="tab-pane fade show active" id="pills-times" role="tabpanel" aria-labelledby="pills-times-tab" tabindex="0">
+                <h2>Maiores Clubes</h2>
+                <p>O futebol de clubes é a espinha dorsal do esporte, com equipes que inspiram paixão e lealdade em milhões. Clubes como Real Madrid, Manchester United e Barcelona construíram legados de glórias e rivalidades lendárias. No Brasil, times como Flamengo, Corinthians e São Paulo dominam o cenário nacional com suas torcidas fervorosas e conquistas históricas.</p>
+                <p>Conheça alguns dos mais notáveis:</p>
+                <ul>
+                    <li>**Real Madrid:** O maior campeão da Liga dos Campeões da UEFA.</li>
+                    <li>**Barcelona:** Famoso pelo "tiki-taka" e a era de Messi.</li>
+                    <li>**Flamengo:** O clube mais popular do Brasil, com uma história de títulos expressivos.</li>
+                    <li>**Manchester United:** Um dos clubes mais ricos e com maior base de fãs do mundo.</li>
+                </ul>
+            </div>
+            
+            <div class="tab-pane fade" id="pills-jogadores" role="tabpanel" aria-labelledby="pills-jogadores-tab" tabindex="0">
+                <h2>Lendas do Futebol</h2>
+                <p>Os jogadores são os artistas que transformam o campo em um palco. De Pelé a Maradona, de Cruyff a Zidane, cada era produziu seus próprios mitos. A rivalidade entre Cristiano Ronaldo e Lionel Messi definiu a última década, com ambos quebrando recordes e elevando o nível do jogo a patamares nunca antes vistos.</p>
+                <p>Alguns dos maiores de todos os tempos:</p>
+                <ul>
+                    <li>**Pelé:** O Rei do Futebol, tricampeão mundial com o Brasil.</li>
+                    <li>**Diego Maradona:** Gênio argentino, conhecido pelo gol da "Mão de Deus".</li>
+                    <li>**Lionel Messi:** Considerado por muitos o melhor da história, com 8 Bolas de Ouro.</li>
+                    <li>**Cristiano Ronaldo:** Máquina de gols, dono de 5 Bolas de Ouro e múltiplos títulos.</li>
+                </ul>
+            </div>
+
+            <div class="tab-pane fade" id="pills-copas" role="tabpanel" aria-labelledby="pills-copas-tab" tabindex="0">
+                <h2>História das Copas do Mundo</h2>
+                <p>A Copa do Mundo é o evento de futebol mais esperado, unindo nações a cada quatro anos. Momentos icônicos, como a vitória da Itália em 2006 e o milagre da Alemanha em 2014, são lembrados para sempre. O Brasil detém o recorde de 5 títulos, consolidando sua posição como a maior potência do esporte.</p>
+                <p>Algumas edições inesquecíveis:</p>
+                <ul>
+                    <li>**Copa de 1970:** O Brasil de Pelé encantou o mundo com um futebol mágico.</li>
+                    <li>**Copa de 1986:** Maradona levou a Argentina ao título com atuações de gala.</li>
+                    <li>**Copa de 2002:** O "Fenômeno" Ronaldo marca dois gols na final e garante o penta brasileiro.</li>
+                    <li>**Copa de 2014:** A Alemanha choca o mundo com a goleada de 7x1 no Brasil.</li>
+                </ul>
+            </div>
+            
+            <div class="tab-pane fade" id="pills-estadios" role="tabpanel" aria-labelledby="pills-estadios-tab" tabindex="0">
+                <h2>Templos do Futebol</h2>
+                <p>Os estádios são mais que arenas; são o coração do jogo, onde a paixão pulsa. Do lendário Maracanã ao monumental Camp Nou, cada estádio tem sua própria história, ecoando o grito de milhões de torcedores ao longo das décadas.</p>
+                <p>Estádios icônicos:</p>
+                <ul>
+                    <li>**Maracanã (Brasil):** Palco de duas finais de Copa do Mundo.</li>
+                    <li>**Camp Nou (Espanha):** O maior estádio da Europa, casa do Barcelona.</li>
+                    <li>**Wembley (Inglaterra)::** A "Catedral do Futebol", palco de finais históricas.</li>
+                    <li>**La Bombonera (Argentina):** Conhecido pela atmosfera ensurdecedora.</li>
+                </ul>
+            </div>
+
+            <div class="tab-pane fade" id="pills-hinos" role="tabpanel" aria-labelledby="pills-hinos-tab" tabindex="0">
+                <h2>A Força dos Hinos</h2>
+                <p>Hinos de clubes e seleções são a alma do esporte. Eles representam a identidade, a história e a paixão de uma equipe, sendo cantados a plenos pulmões antes de cada partida. A melodia da Liga dos Campeões ou a paixão do hino do Liverpool são exemplos de como a música se conecta diretamente ao coração dos torcedores.</p>
+                <p>Alguns hinos memoráveis:</p>
+                <ul>
+                    <li>**Hino do Liverpool:** "You'll Never Walk Alone" é um símbolo de união.</li>
+                    <li>**Hino da Liga dos Campeões:** A melodia que arrepia jogadores e torcedores.</li>
+                    <li>**Hino do Flamengo:** A canção "Uma vez Flamengo, Flamengo até morrer" é uma declaração de amor.</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Inicializar Tooltips
+            const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+            const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const tabContent = document.getElementById('pills-tabContent');
+            const toastContainer = document.querySelector('.toast-container');
+            const tabLinks = document.querySelectorAll('.nav-link');
+
+            // Função para criar e exibir um toast
+            const showToast = (message, type = 'primary') => {
+                const toastEl = document.createElement('div');
+                toastEl.className = `toast align-items-center text-bg-${type} border-0`;
+                toastEl.setAttribute('role', 'alert');
+                toastEl.setAttribute('aria-live', 'assertive');
+                toastEl.setAttribute('aria-atomic', 'true');
+                toastEl.innerHTML = `
+                    <div class="d-flex">
+                        <div class="toast-body">${message}</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                `;
+                toastContainer.appendChild(toastEl);
+                const toast = new bootstrap.Toast(toastEl);
+                toast.show();
+            };
+
+            // Lógica para mostrar spinner e toast ao trocar de aba
+            tabLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    const toastMessage = `Conteúdo de "${event.target.innerText}" carregado!`;
+
+                    // Mostrar spinner e ocultar conteúdo
+                    loadingSpinner.style.display = 'block';
+                    tabContent.style.display = 'none';
+
+                    // Simular o tempo de carregamento
+                    setTimeout(() => {
+                        loadingSpinner.style.display = 'none';
+                        tabContent.style.display = 'block';
+                        showToast(toastMessage, 'success');
+                    }, 1000); // 1 segundo de atraso
+                });
+            });
+
+            // Desafio: Toast da hora atual a cada 10 segundos
+            setInterval(() => {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString();
+                showToast(`Hora atual: ${timeString}`, 'info');
+            }, 10000); // 10000 milissegundos = 10 segundos
+        });
+    </script>
+
+</body>
+</html>
